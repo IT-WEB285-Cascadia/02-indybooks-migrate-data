@@ -16,7 +16,7 @@ namespace IndyBooks.Models
         public decimal Price { get; set; }
 
         public string Year { get; set; }
-
-        public string Author {get; set; }
+        //TODO: Modify the Author property in Book to change it from a string to type Writer (done)
+        public Writer Author { get; set; }
     }
 }

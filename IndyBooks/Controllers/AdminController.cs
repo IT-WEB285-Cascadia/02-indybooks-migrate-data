@@ -40,25 +40,41 @@ namespace IndyBooks.Controllers
             return View("SearchResults", searchResults);
         }
 
-        //TODO: Add the CreateBook GET method
- 
+        //TODO: Add the CreateBook GET method (done)
+        [HttpGet]
+        public IActionResult CreateBook()
+        {
+            return View();
+        }
+
         [HttpPost]
         public IActionResult CreateBook(CreateBookVM bookVM)
         {
-            //TODO: Add Model Validation
-
+            //TODO: Add Model Validation (Done)
+            if(!ModelState.IsValid)
+            {
+                return View(bookVM);
+            }
 
             //TODO: Once you've added the Writers DbSet, create a Writer object using the view Model info
-        
+                var newWriter = new Writer {
+                    Name = bookVM.Author
+                };
 
 
             //TODO: Once you've added the Writers DbSet, modify the Book using your newly created author.
-   
+            var newBook = new Book {
+                Title = bookVM.Title,
+                Author = newWriter,
+                Price = bookVM.Price,
+                SKU = bookVM.SKU
+            };
 
 
             //TODO: Once you've added the Writers DbSet, add author to the dataset
-      
-
+            _db.Writers.Add(newWriter);
+            _db.Books.Add(newBook);
+            _db.SaveChanges();
 
             return RedirectToAction("Search");
         }
