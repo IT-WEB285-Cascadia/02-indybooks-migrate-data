@@ -38,12 +38,12 @@ public class Repository
                              .Where(b => b.Title.Contains(searchVM.Title));
             }
 
-            //TODO: Update to use the Author's Name property
+            //TODO: Update to use the Author's Name property (done)
         
             if (searchVM.Author != null && searchVM.Author.Trim().Length > 0)
             {
                 foundBooks = foundBooks
-                            .Where(b => b.Author.EndsWith(searchVM.Author));
+                            .Where(b => b.Author.Name.EndsWith(searchVM.Author));
             }
             // Uses similar logic to filter foundbooks collection by price, if given
             if(searchVM.MinPrice > 0)
