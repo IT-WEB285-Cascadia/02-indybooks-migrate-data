@@ -27,7 +27,7 @@ namespace IndyBooks.Services
             dbContext.Writers.AddRange(writers);
             
 
-            //TODO: after updating the Book Entity, update the RuleFor the Author to add a random Writer from the writers collection
+            //TODO: after updating the Book Entity, update the RuleFor the Author to add a random Writer from the writers collection (done)
                 var fakeBook = new Faker<Book>()
                 .RuleFor(b => b.Title, t => t.PickRandom(titles))
                 .RuleFor(b => b.Author, t => t.PickRandom(writers))

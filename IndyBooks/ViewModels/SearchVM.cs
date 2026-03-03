@@ -7,7 +7,7 @@ namespace IndyBooks.ViewModels
         [Display(Name = "Title to Find: ")]
         public String Title { get; set; } = "";
 
-        //TODO: Add properties and Display annotation needed for searching
+        //TODO: Add properties and Display annotation needed for searching (done)
         [Display(Name = "Author Last Name: ")]
         public String Author { get; set; } = "";
 

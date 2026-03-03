@@ -5,8 +5,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 //Enable MVC and DIJ Services for this application
 builder.Services.AddControllersWithViews();
-builder.Services.AddScoped<Repository>(); //TODO: Add the Repository Service to the DI Container
-//TODO: Initialize the DBC Service and add it to the DI Container
+builder.Services.AddScoped<Repository>(); //TODO: Add the Repository Service to the DI Container (done)
+//TODO: Initialize the DBC Service and add it to the DI Container (done)
 var connection = builder.Configuration.GetConnectionString("IndyBooks-Sqlite");
 builder.Services.AddDbContext<IndyBooksDataContext>(options =>
     options.UseSqlite(connection));
